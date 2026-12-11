@@ -7,11 +7,18 @@
 
 // Add a short description of your project. Tell what your project does and what it's used for.
 
-This is a template repository for Teragrep organization.
+Plugin interface of SSLContextProvider for Java provides a Java SPI called `SSLContextProvider` along with default
+implementations. An object for searching for all available implementations is also provided.
+
+`SSLContextProvider` is used to create `SSLContext` objects, configured in different ways.
+Default implementation uses file paths pointing to keystores and truststores to initialize SSLContext objects.
+
 
 == Features
 
-// List your project's features
+`SSLContextProvider` service provider interface with default implementation using file paths
+`StubSSLContextProvider` implementation
+`SSLContextProviders` interface with default implementation for searching for available `SSLContextProvider` objects
 
 == Documentation
 
@@ -21,7 +28,31 @@ See the official documentation on https://docs.teragrep.com[docs.teragrep.com].
 
 // If your project has limitations, please list them. Otherwise remove this section.
 
-== How to [compile/use/implement]
+== How to use
+
+Add a dependency to this library to your projects pom.xml:
+
+`<dependency>
+  <groupId>com.teragrep</groupId>
+  <artifactId>ssl_01</artifactId>
+  <version>${ssl_01.version}</version>
+</dependency>`
+
+Create a new SSLContextProviders object and use it's methods to search for available SSLContextProvider objects.
+
+== How to register a custom SSLContextProvider implementation
+
+Users may register their own SSLContextProvider objects using Java SPI.
+
+- Create an implementation of `SSLContextProvider` in your own Java project, or add a dependency to
+some other project that includes classes that implement `SSLContextProvider`, or add a .jar file to the classpath that
+contains such implementations.
+
+- Declare all the implementations by their fully qualified class name, one implementation per row, in a provider
+configuration file called `META-INF/services/com.teragrep.ssl_01.SSLContextProvider`.
+
+You can now get access to any of the registered `SSLContextProvider` objects using the methods in `SSLContextProviders` class
+
 
 // add instructions how people can start to use your project
 
@@ -29,7 +60,7 @@ See the official documentation on https://docs.teragrep.com[docs.teragrep.com].
 
 // Change the repository name in the issues link to match with your project's name
 
-You can involve yourself with our project by https://github.com/teragrep/repo-template/issues/new/choose[opening an issue] or submitting a pull request.
+You can involve yourself with our project by https://github.com/teragrep/ssl_01/issues/new/choose[opening an issue] or submitting a pull request.
 
 Contribution requirements:
 
